@@ -1,4 +1,5 @@
 const express = require('express');
+const os = require('os');
 const app = express();
 const port = 8080; // Le port sur lequel votre serveur écoutera
 
@@ -12,6 +13,8 @@ process.on('uncaughtException', (err) => {
 });
 
 // Démarrer le serveur
-app.listen(port, () => {
-  console.log(`Le serveur est en écoute sur le port ${port}`);
+const server = app.listen(port, () => {
+  //console.log(os.networkInterfaces());
+  console.log(`Serveur est en écoute sur      
+                ${os.networkInterfaces()['ens18'][0].address}:${port}`);
 });
